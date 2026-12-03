@@ -1,0 +1,99 @@
+{
+  "jobs": [
+    {
+      "key": "datasync",
+      "name": "Datasync",
+      "server": "SERVER-A",
+      "description": "Synchronizes FOT features into GIS layers; see samples/datasync/NOTE.md.",
+      "owner": null,
+      "active": true,
+      "max_interval_h": 24.0,
+      "grace_h": 6.0,
+      "anomaly_k": 3.0,
+      "parser": "datasync"
+    },
+    {
+      "key": "partshoering",
+      "name": "Partshøring",
+      "server": "SERVER-A",
+      "description": "Copies the party views into the party extract tables; see samples/partshoering/NOTE.md.",
+      "owner": null,
+      "active": true,
+      "max_interval_h": 24.0,
+      "grace_h": 6.0,
+      "anomaly_k": 3.0,
+      "parser": "partshoering"
+    },
+    {
+      "key": "fot-export",
+      "name": "FOT-udtræk",
+      "server": "SERVER-B",
+      "description": "Nightly export of the FOT features (invented for the seed).",
+      "owner": "GIS support",
+      "active": true,
+      "max_interval_h": 24.0,
+      "grace_h": 2.0,
+      "anomaly_k": 3.0,
+      "parser": null
+    },
+    {
+      "key": "geodata-backup",
+      "name": "Geodatabackup",
+      "server": "SERVER-A",
+      "description": "Weekly backup of the geodatabases (invented for the seed); retired.",
+      "owner": null,
+      "active": false,
+      "max_interval_h": 168.0,
+      "grace_h": 12.0,
+      "anomaly_k": 3.0,
+      "parser": null
+    }
+  ],
+  "evidence_dirs": {
+    "datasync": ["samples/datasync"],
+    "partshoering": ["samples/partshoering"]
+  },
+  "evidence_globs": {
+    "datasync": ["DataSync*.txt", "DataSync*.csv"],
+    "partshoering": ["log_partshoering*.log"]
+  },
+  "sample_keep_days": 3650,
+  "evidence_sources": [
+    {
+      "job_key": "fot-export",
+      "kind": "file",
+      "location": "\\\\SERVER-B\\logs\\FotUdtraek*.log",
+      "connection_url": null,
+      "keep_days": 7
+    },
+    {
+      "job_key": "fot-export",
+      "kind": "query",
+      "location": "SELECT starttid, antal_raekker FROM dbo.FotUdtraekHistorik",
+      "connection_url": "mssql+pyodbc://example-server/FotDb"
+    },
+    {
+      "job_key": "geodata-backup",
+      "kind": "file",
+      "location": "\\\\SERVER-A\\backup\\GeodataBackup*.log",
+      "connection_url": null
+    }
+  ],
+  "metric_definitions": [
+    {"job_key": "datasync", "name": "rows_inserted", "min_value": 0, "max_value": 13500},
+    {"job_key": "datasync", "name": "errors", "min_value": null, "max_value": 0},
+    {"job_key": "datasync", "name": "duration_min", "min_value": null, "max_value": null},
+    {"job_key": "datasync", "output_layer": "SYNTHETIC.PLAN_TEST.LAYER_001", "source": "synthetic/plan_feature_001", "name": "rows_inserted", "min_value": 10000, "max_value": null},
+    {"job_key": "datasync", "output_layer": "SYNTHETIC.VAND_TEST.LAYER_004", "source": "synthetic/vand_feature_004", "name": "rows_inserted", "min_value": 500, "max_value": null},
+    {"job_key": "datasync", "output_layer": "SYNTHETIC.PLAN_TEST.LAYER_097", "source": "synthetic/plan_feature_097", "name": "rows_inserted", "min_value": 100, "max_value": null},
+    {"job_key": "datasync", "output_layer": "SYNTHETIC.DRIFT_TEST.LAYER_112", "source": "synthetic/drift_feature_112", "name": "rows_inserted", "min_value": 500, "max_value": null},
+    {"job_key": "partshoering", "name": "rows_inserted", "min_value": 0, "max_value": 15000},
+    {"job_key": "partshoering", "name": "duration_min", "min_value": null, "max_value": null},
+    {"job_key": "partshoering", "output_layer": "SYNTHETIC.PARTY_TEST.TABLE_001", "source": "SYNTHETIC.SRC_TEST.VIEW_001", "name": "rows_inserted", "min_value": 120000, "max_value": null},
+    {"job_key": "partshoering", "output_layer": "SYNTHETIC.PARTY_TEST.TABLE_005", "source": "SYNTHETIC.SRC_TEST.VIEW_005", "name": "rows_inserted", "min_value": 80000, "max_value": null},
+    {"job_key": "partshoering", "output_layer": "SYNTHETIC.PARTY_TEST.TABLE_006", "source": "SYNTHETIC.SRC_TEST.VIEW_006", "name": "rows_inserted", "min_value": 6500, "max_value": null},
+    {"job_key": "fot-export", "name": "rows_exported", "min_value": 0, "max_value": null},
+    {"job_key": "geodata-backup", "name": "backup_size_mb", "min_value": null, "max_value": null},
+    {"job_key": "geodata-backup", "name": "duration_min", "min_value": null, "max_value": 120}
+  ]
+}

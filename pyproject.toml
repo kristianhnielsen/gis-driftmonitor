@@ -1,0 +1,25 @@
+[project]
+name = "gis-driftmonitor"
+version = "0.1.0"
+description = "Monitors scheduled GIS jobs by harvesting the evidence their logs leave behind"
+readme = "README.md"
+authors = []
+requires-python = ">=3.14"
+dependencies = [
+    "altair>=6.3.0",
+    "ipython>=9.18.1",
+    "marimo>=0.25.2",
+    "numpy>=2.5.5",
+    "polars>=2.1.0",
+    "sqlalchemy>=2.1.8",
+    "tzdata>=2026.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

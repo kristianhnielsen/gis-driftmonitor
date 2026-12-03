@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+__marimo__/
+
+# Virtual environments
+.venv
+
+# Configuration: the deployment's own facts, never versioned
+# (each ships a tracked *.example.json in config/ to copy from)
+config/db.json
+config/jobs.json
+config/seed.json
+.env
+
+# Database files
+*.db
+
+# Production Evidence collected from the real Jobs: internal facts,
+# never published
+samples/

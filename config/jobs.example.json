@@ -1,0 +1,30 @@
+{
+  "jobs": [
+    {
+      "key": "example-job",
+      "name": "Example Job",
+      "server": "SERVER-01",
+      "description": "What the Job does on the server, and where its Evidence is documented.",
+      "owner": null,
+      "active": true,
+      "max_interval_h": 24.0,
+      "grace_h": 6.0,
+      "anomaly_k": 3.0,
+      "parser": null
+    }
+  ],
+  "evidence_sources": [
+    {
+      "job_key": "example-job",
+      "kind": "file",
+      "location": "\\\\SERVER-01\\logs\\example\\ExampleJob*.log",
+      "connection_url": null
+    },
+    {
+      "job_key": "example-job",
+      "kind": "query",
+      "location": "SELECT started_at, row_count FROM dbo.ExampleJobHistory",
+      "connection_url": "mssql+pyodbc://SERVER-01/ExampleDb"
+    }
+  ]
+}

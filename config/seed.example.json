@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "key": "example-job",
+      "name": "Example Job",
+      "server": "SERVER-01",
+      "description": "A Job whose Evidence folders are named below: one source per folder and glob, each landing the sample_keep_days window.",
+      "owner": null,
+      "active": true,
+      "max_interval_h": 24.0,
+      "grace_h": 6.0,
+      "anomaly_k": 3.0,
+      "parser": null
+    },
+    {
+      "key": "example-export",
+      "name": "Example Export",
+      "server": "SERVER-01",
+      "description": "A Job whose Evidence sources are stated in full below: a file source keeping its logs for a week, and a query source against its own database.",
+      "owner": null,
+      "active": true,
+      "max_interval_h": 24.0,
+      "grace_h": 2.0,
+      "anomaly_k": 3.0,
+      "parser": null
+    }
+  ],
+  "evidence_dirs": {
+    "example-job": ["samples/example"]
+  },
+  "evidence_globs": {
+    "example-job": ["ExampleJob*.log"]
+  },
+  "sample_keep_days": 3650,
+  "evidence_sources": [
+    {
+      "job_key": "example-export",
+      "kind": "file",
+      "location": "\\\\SERVER-01\\logs\\example\\ExampleExport*.log",
+      "connection_url": null,
+      "keep_days": 7
+    },
+    {
+      "job_key": "example-export",
+      "kind": "query",
+      "location": "SELECT started_at, row_count FROM dbo.ExampleExportHistory",
+      "connection_url": "mssql+pyodbc://SERVER-01/ExampleDb"
+    }
+  ],
+  "metric_definitions": [
+    {"job_key": "example-job", "name": "rows_inserted", "min_value": 0, "max_value": null},
+    {"job_key": "example-export", "name": "rows_exported", "min_value": 0, "max_value": null},
+    {
+      "job_key": "example-job",
+      "output_layer": "EXAMPLE.SCHEMA.LAYER_001",
+      "source": "EXAMPLE.SCHEMA.SOURCE_001",
+      "name": "rows_inserted",
+      "min_value": 100,
+      "max_value": null
+    }
+  ]
+}
